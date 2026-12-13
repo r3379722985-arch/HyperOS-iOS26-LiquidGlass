@@ -1,0 +1,72 @@
+======================================================================
+  给小鲸鱼（收尾助手）的交接说明 — HyperOS V4.2 iOS 26 液态玻璃终版
+======================================================================
+
+一、目前已经全部完成的工作（无需返工，请直接接力收尾）
+----------------------------------------------------------------------
+1. 底层 RRO 与红线校验已 100% 通过：
+   - 3 个静态 RRO 模块（overlays/island-cc-glass、sysui-qs-icons、miui-ext-icons）
+     共 209/209 项颜色与 Drawable 键名 100% 命中真实 HyperOS 4.0.2 .arsc 白名单。
+   - SELinux 上下文（u:object_r:system_file:s0）、零 framework-res、零字体/锁屏/息屏/震动/ZRAM 全部合规。
+
+2. 多源高质量图标库已融合完毕（共 633 款独特包名/入口图标 + 4 层液态玻璃底板 + 20 项防回退动态接管）：
+   - 优先级 4（最高）：SysAdminDoc/iOSIconPack 全部 57 枚真实 ios26_lg_* 液态玻璃图标
+     + 25 枚海外第三方图标（通过 appfilter.xml 精准映射 569+ 组件，含小米核心系统 App）。
+   - 优先级 3：pzcn/Perfect-Icons-Completion-Project 89 款国内高频 App 完美图标
+     （微信、QQ、支付宝、B站、抖音、淘宝、京东、拼多多、小红书、微博、知乎、网易云、
+     QQ音乐、美团、饿了么、闲鱼、高德、百度地图、12306、滴滴、云闪付、五大行、WPS、
+     百度/阿里云盘、夸克、Kimi、贴吧、NGA、微信读书、番茄、钉钉、企微、米家、米游社系游戏等）。
+   - 优先级 2：TsinbeiLabs/AOSP-Perfect-Icons 109 款国内/工具类完美图标（通过 component-map.json 映射）。
+   - 优先级 1（兜底）：21 款内置小米专属系统图标（手机管家、个性主题、录音机、小米视频、联系人等）。
+   - 全部图标已按 176x176 Apple 连续曲率超椭圆 + 液态玻璃微高光描边统一规范化，完全透明区 RGB=0，无大小不一和白边。
+   - 已直接打包落盘至：
+     * ksu-module/system/product/media/theme/default/icons
+     * dist/HyperOS_V4.2_Final_iOS_LiquidGlass_Fallback.mtz（真 Method 0 STORED、uiVersion=18、miuiAdapterVersion=5.0、含 com.android.systemui + miui.systemui.plugin 双态）
+
+3. 历史脚本 Bug 已全部修完：
+   - 修复 import_iconpack.py 漏匹配 ios26_lg_* 前缀（原脚本只查 ios26_* 导致漏掉全部 57 枚液态玻璃图）。
+   - 修复解析 appfilter.xml 丢弃 Activity 导致小米拨号（TwelveKeyDialer）与联系人（PeopleActivity）互相覆盖的问题。
+   - 修复无法解析已编译 .apk 二进制 AXML 与 component-map.json 的问题。
+   - 修复无 Pillow 时误将 .webp/.jpg 字节写入 .png 文件的问题。
+   - 修复小黑盒包名（com.xiaoheihe.xiaoheihe -> com.max.xiaoheihe）。
+   - 修复直接运行 bash build_v4.sh 时空目录覆盖已融合图标的问题（现已自动保留预融合的 633 款图标）。
+   - 新增 .github/workflows/build.yml，支持 GitHub Actions 免费云端一键编译。
+
+
+二、唯一剩下的收尾步骤（只差这一步！）
+----------------------------------------------------------------------
+因为前一台 Windows 电脑没有 Android SDK（aapt2/zipalign/apksigner/android.jar）和 JDK，
+目前还差「编译 3 个静态 RRO APK 并打出最终 KernelSU 模块 ZIP」这一步。
+
+【情况 A：如果你当前运行在带 Android SDK + Python 3 的 Linux/云端环境】
+直接执行下面 1 条命令即可收工（不要加 --glass-only！）：
+
+    bash build_v4.sh
+
+若 Android SDK 不在默认路径，用：
+
+    ANDROID_HOME="$(dirname "$(dirname "$(find / -name aapt2 2>/dev/null | head -n 1)")")" bash build_v4.sh
+
+看到最后输出 `[ALL PASSED]` 后，交付这两个文件给用户即可：
+  1) dist/HyperOS_V4.2_Final_iOS_LiquidGlass_KSU.zip       （主力 KernelSU 模块，刷入重启即生效）
+  2) dist/HyperOS_V4.2_Final_iOS_LiquidGlass_Fallback.mtz  （备用 .mtz 主题，当前其实已可直接导入）
+
+【情况 B：如果你这边也没有 Android SDK 无法编译 APK】
+不要伪造或跳过 RRO APK！直接引导用户：
+  1) 立刻就能先用：dist/HyperOS_V4.2_Final_iOS_LiquidGlass_Fallback.mtz（已含 633 款融合图标 + 37 枚状态栏 + 双态控制中心色值）或 tools/tmp_su_apply_icons.sh + icons 文件体验图标；
+  2) 要拿完整版 KSU 模块（含灵动岛胶囊 + 113 枚控制中心矢量开关 RRO）：把整个文件夹推到 GitHub 仓库 → 点 Actions → 运行 "Build HyperOS V4.2 iOS26 Liquid Glass (KSU + MTZ)" → 2 分钟后在 Artifacts 下载成品 KSU.zip。
+
+
+三、严禁触碰的 4 条红线（防返工！）
+----------------------------------------------------------------------
+1. 严禁修改 overlays/ 下的 XML 资源键名和 tests/arsc_whitelist_hyperos402.json（已通过 209/209 实机白名单）。
+2. 严禁用代码重新绘制任何图标，也不要跑 `import_iconpack.py --glass-only`（会清空已融合的 633 款图标）。
+3. 严禁修改 framework-res、默认字体、锁屏、息屏 AOD、震动、ZRAM。
+4. 严禁删改 ksu-module/customize.sh 里的 u:object_r:system_file:s0 与 service.sh 的一次性退出结构。
+
+
+四、可选后续增强（仅当用户上机实测反馈后再做）
+----------------------------------------------------------------------
+- 若用户反馈某些 App（如小黑盒 com.max.xiaoheihe、酷安 com.coolapk.market、DeepSeek com.deepseek.chat 等，本次 pzcn 仓库未命中）还想单独补图标：只需把对应 PNG 放进 iconpack/drop_external_icons_here/ 后重新运行 import_iconpack.py 叠加即可（其余所有未定制 App 也会自动套用本包的 Apple 连续曲率液态玻璃罩）。
+- 若用户在澎湃 4.0.2 浅色/深色某些状态栏页面发现 Wi-Fi 或电池没变样式：按 tests/arsc_whitelist_hyperos402.json 补齐 stat_sys_wifi_signal_0~3_tint.png、battery_meter_bg_tint.png、battery_meter_charging_tint.png 与 signal_5g_on/off.png。
+- 如用户想搭配另一套「紫夜·赛博星月夜」的壁纸使用：直接把壁纸设成手机壁纸即可，本 KSU 模块刻意不覆盖壁纸，二者完全兼容无冲突。

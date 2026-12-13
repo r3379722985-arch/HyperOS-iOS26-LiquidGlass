@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 0.8dp iOS Liquid Glass Specular Rim (Top #42FFFFFF -> Bottom #14FFFFFF) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#42FFFFFF"
+                android:centerColor="#22FFFFFF"
+                android:endColor="#14FFFFFF" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+    <!-- Pure Black Interior (#FF000000) seamlessly blends into punch-hole camera -->
+    <item android:top="0.8dp" android:bottom="0.8dp" android:left="0.8dp" android:right="0.8dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF000000" />
+            <corners android:radius="999dp" />
+        </shape>
+    </item>
+</layer-list>

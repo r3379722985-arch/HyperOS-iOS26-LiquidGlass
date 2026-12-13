@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IconTransform>
+    <PointsMapping>
+        <Point fromX="0" fromY="0" toX="0" toY="0" />
+        <Point fromX="192" fromY="0" toX="192" toY="0" />
+        <Point fromX="192" fromY="192" toX="192" toY="192" />
+        <Point fromX="0" fromY="192" toX="0" toY="192" />
+    </PointsMapping>
+    <ScaleX>1.0</ScaleX>
+    <ScaleY>1.0</ScaleY>
+</IconTransform>

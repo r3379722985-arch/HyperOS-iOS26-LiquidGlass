@@ -1,0 +1,6 @@
+id=hyperos_v4_ios_liquid_glass
+name=HyperOS V4.2 Final · iOS Liquid Glass
+version=v4.2.1
+versionCode=421
+author=HyperOS V4 Theme Lab
+description=Final single-package KSU static RRO + Apple Liquid Glass icons module: iOS Dynamic Island pure-black glass-rim capsule, iOS Control Center (#007AFF/#0A84FF & #1C1C1E frosted charcoal), 37 iOS statusbar icons, 45 QS + 68 ext SF-style icons, and Apple continuous-curvature Liquid Glass shell (supports zero-redrawn native icons OR 1-click import of any web-downloaded iOS .mtz/.zip/.apk icon pack). Zero Hook, zero daemon, zero framework-res.

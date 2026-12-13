@@ -1,0 +1,55 @@
+name: Build HyperOS V4.2 iOS26 Liquid Glass (KSU + MTZ)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      refetch_icons:
+        description: "Re-download latest GitHub icons (AOSP-Perfect-Icons + SysAdminDoc/iOSIconPack)"
+        type: boolean
+        default: false
+      ios_era:
+        description: "iOS icon era (ios26 or ios18)"
+        type: string
+        default: "ios26"
+
+jobs:
+  build-ksu-and-mtz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow & NumPy (for icon processing when refetching)
+        if: ${{ inputs.refetch_icons == true }}
+        run: python3 -m pip install --quiet pillow numpy
+
+      - name: Optionally re-download GitHub multi-icon packs
+        if: ${{ inputs.refetch_icons == true }}
+        run: |
+          mkdir -p iconpack/drop_external_icons_here
+          curl -fsSL "https://github.com/TsinbeiLabs/AOSP-Perfect-Icons/archive/refs/heads/main.zip" \
+            -o iconpack/drop_external_icons_here/01_AOSP_Perfect_Icons.zip
+          curl -fsSL "https://github.com/SysAdminDoc/iOSIconPack/archive/refs/heads/master.zip" \
+            -o iconpack/drop_external_icons_here/02_SysAdminDoc_iOSIconPack.zip
+
+      - name: Build 3 static RRO APKs, KSU Module ZIP & Fallback MTZ
+        run: |
+          if [ "${{ inputs.refetch_icons }}" = "true" ]; then
+            bash build_v4.sh --era "${{ inputs.ios_era || 'ios26' }}"
+          else
+            bash build_v4.sh
+          fi
+
+      - name: Upload KSU Module ZIP & Fallback MTZ
+        uses: actions/upload-artifact@v4
+        with:
+          name: HyperOS-V4.2-iOS26-LiquidGlass-Deliverables
+          path: |
+            dist/HyperOS_V4.2_Final_iOS_LiquidGlass_KSU.zip
+            dist/HyperOS_V4.2_Final_iOS_LiquidGlass_Fallback.mtz
+            tools/tmp_su_apply_icons.sh

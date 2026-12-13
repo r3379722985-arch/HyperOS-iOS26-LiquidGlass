@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1. Authentic iOS Dynamic Island -->
+    <color name="notification_focus_bg_color">#FF000000</color>
+    <color name="notification_focus_overlay_color">#24FFFFFF</color>
+    <color name="focus_notification_element_blend_keyguard_color_1">#F008080A</color>
+    <color name="focus_notification_element_blend_keyguard_color_2">#DB1C1C1E</color>
+    <color name="focus_notification_element_blend_keyguard_color_3">#FF0A84FF</color>
+    <color name="focus_notification_element_blend_shade_color_1">#F208080A</color>
+    <color name="focus_notification_element_blend_shade_color_2">#E01C1C1E</color>
+    <color name="focus_notification_element_blend_shade_color_3">#FF0A84FF</color>
+    <color name="notification_expand_button_pill_color">#2EFFFFFF</color>
+    <color name="optimized_transparent_heads_up_notification_bg_color">#EB1C1C1E</color>
+
+    <!-- 2. Authentic iOS Control Center Dark (Apple #0A84FF + Frosted #1C1C1E Charcoal Glass) -->
+    <color name="qs_tile_icon_bg_enabled_color">#FF0A84FF</color>
+    <color name="qs_tile_icon_bg_disabled_color">#B31C1C1E</color>
+    <color name="qs_tile_icon_bg_restricted_color">#801C1C1E</color>
+    <color name="qs_tile_icon_enabled_color">#FFF2F2F7</color>
+    <color name="qs_tile_icon_disabled_color">#FFAEAEB2</color>
+    <color name="qs_tile_icon_restricted_color">#FF636366</color>
+    <color name="qs_tile_icon_unavailable_color">#FF48484A</color>
+    <color name="cc_qs_tile_icon_color">#FFF2F2F7</color>
+    <color name="qs_tile_label_text_color">#FFF2F2F7</color>
+    <color name="qs_tile_label_text_color_secondary">#FFAEAEB2</color>
+    <color name="qs_control_detail_bg_color">#F01C1C1E</color>
+    <color name="qs_control_header_clock_color">#FFF2F2F7</color>
+    <color name="qs_control_header_date_color">#FFAEAEB2</color>
+
+    <!-- 3. Authentic iOS Notification & Media Cards (systemGray6 #1C1C1E -> Zero OLED Smearing) -->
+    <color name="notification_control_center_blur_dim_color">#5C000000</color>
+    <color name="notification_bg_color">#CC1C1C1E</color>
+    <color name="media_notification_bg_color">#E01C1C1E</color>
+</resources>

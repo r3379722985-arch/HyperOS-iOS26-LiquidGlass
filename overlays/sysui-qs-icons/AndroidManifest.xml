@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.v4.overlay.sysuiqs"
+    android:versionCode="420"
+    android:versionName="4.2.0">
+
+    <overlay
+        android:targetPackage="com.android.systemui"
+        android:isStatic="true"
+        android:priority="998" />
+
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="false"
+        android:label="HyperOS V4.2 iOS SF-Style QS Icons" />
+</manifest>
