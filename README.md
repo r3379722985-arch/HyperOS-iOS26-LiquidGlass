@@ -2,6 +2,23 @@
 
 > **一句话现状**：209/209 项 HyperOS 4.0.2 `.arsc` RRO 校验已通过，且已预先融合 **iOS 26 Liquid Glass 原版系统图标 + 国内主流 App 完美图标库（`pzcn` + `AOSP-Perfect-Icons`）** 到 `ksu-module/system/product/media/theme/default/icons` 与备用 `.mtz` 中；只需在 Linux/GitHub Actions（带 Android SDK）下运行 `bash build_v4.sh` 编译出 3 个 RRO APK，即可产出最终 `KSU.zip`！
 
+---
+
+## ✅ 已发布：v4.2.1（成品直下，无需自己编译）
+
+> **下载**：https://github.com/r3379722985-arch/HyperOS-iOS26-LiquidGlass/releases/tag/v4.2.1
+
+| 文件 | 说明 |
+|---|---|
+| `HyperOS_V4.2.1_Final_iOS_LiquidGlass_KSU.zip` | 主力 KernelSU/APatch 模块，刷入后**重启**生效 |
+| `HyperOS_V4.2.1_Final_iOS_LiquidGlass_Fallback.mtz` | 同源备用主题包，可直接导入主题商店 |
+| `tmp_su_apply_icons.sh` | 开机后临时 `su` 落图标脚本 |
+
+**v4.2.1 修复**：`miui-ext-icons` 的 `targetPackage` 原为 `android.miui`，但本机 `framework-ext-res.apk` 真实包名是 `com.miui.rom`，导致这 68 枚状态栏/音量图标**永不注册且静默无报错**。现已改为 `com.miui.rom`，白名单顶层键同步更名，209/209 ARSC 校验仍全绿。
+
+---
+
+
 ## 一、零本地环境一键出包（最推荐：GitHub Actions 云端编译）
 
 1. 将本文件夹推送到你的 GitHub 仓库（公开或私有均可）；
