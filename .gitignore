@@ -1,4 +1,5 @@
 build_tmp/
+dist/
 *.idsig
 .DS_Store
 __pycache__/
